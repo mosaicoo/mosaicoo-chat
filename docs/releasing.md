@@ -64,10 +64,12 @@ Releases are made by maintainers from `main`:
 
    Never use `--tags` or `--follow-tags`, which would push other tags.
 
-Pushing the tag starts `.github/workflows/release.yml`, which builds the
-library, runs the unit and end-to-end tests and the health gate, and
-publishes `dist/chat` to npm through Trusted Publishing (OIDC). No npm token
-is stored in the repository.
+Pushing the tag starts `.github/workflows/release.yml`. Its job runs in the
+`npm-release` environment and waits for a maintainer to approve it in the
+workflow run. Once approved, it builds the library, runs the unit and
+end-to-end tests and the health gate, and publishes `dist/chat` to npm
+through Trusted Publishing (OIDC), with a provenance attestation. No npm
+token is stored in the repository.
 
 If the release workflow itself needs a fix, the tag must point to the commit
 with the fix, because the workflow runs from the tagged tree.
