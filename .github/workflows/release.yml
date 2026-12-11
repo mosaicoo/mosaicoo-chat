@@ -7,6 +7,9 @@
 # publishes `dist/chat` through npm Trusted Publishing (OIDC). No npm token is
 # stored in the repository.
 #
+# The publish job runs in the `npm-release` environment, which requires a
+# maintainer's approval before it starts.
+#
 # The workflow runs from the tagged tree: if it needs a fix, the tag must be
 # moved to the commit that contains the fix.
 name: Release
@@ -22,6 +25,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: npm-release
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -59,9 +63,8 @@ jobs:
       - name: Package health gate
         run: npm run health-gate
 
-      # Provenance requires a public repository. With OIDC, npm adds it
-      # automatically when the repository allows it; set
-      # NPM_CONFIG_PROVENANCE=true once the repository is public.
+      # With Trusted Publishing from a public repository, npm generates the
+      # provenance attestation automatically.
       - name: Publish to npm (Trusted Publishing)
         run: npm publish
         working-directory: dist/chat
