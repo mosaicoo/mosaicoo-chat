@@ -1,0 +1,81 @@
+# Continuous integration: build, lint and test on every push to main and on
+# every pull request.
+#
+# Security: read-only token, `pull_request` (never `pull_request_target`), so
+# pull requests from forks run without secrets. Actions are pinned to commit
+# SHAs; the comment next to each pin is the released version.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Cancel superseded runs of the same pull request or branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      # The library is built before the tests run.
+      - name: Build the library (release build, source maps stripped)
+        run: npm run build:release
+
+      - name: Library unit tests (includes the public API snapshot)
+        run: npm test
+
+      - name: Package health gate (contents and runtime)
+        run: npm run health-gate
+
+      - name: Playground unit tests
+        run: npm run test:playground
+
+      - name: Playground build
+        run: npm run build:playground
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run e2e

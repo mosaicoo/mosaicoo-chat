@@ -1,0 +1,119 @@
+﻿<header class="shell-header">
+  <div>
+    <h1>&#64;mosaicoo/chat · playground</h1>
+    <p>
+      Logado como <strong>{{ meName }}</strong> · outra janela com
+      <code>?user={{ me === 'u-rafael' ? 'lucas' : 'rafael' }}</code> = tempo real ·
+      IA: <strong>{{ aiMode() }}</strong>
+      @if (aiMode() === 'demo') {
+        (<code>?ai=ollama</code> liga o LLM real; <code>?ollama=http://host:11434</code> aponta para outra instância)
+      }
+      · dados: <strong>{{ backendLabel() }}</strong>
+      @if (backendLabel() === 'memória (sem back-end)') {
+        (<code>?backend=1</code> usa o servidor de referência)
+      }
+    </p>
+  </div>
+  <div class="shell-actions">
+    <!-- topbar do HOST: sino de avisos do chat -->
+    <mos-chat-notification-bell [feed]="feed" (open)="openFromNotification($event)" />
+    <button type="button" (click)="simulateRemote()">Simular remota</button>
+    @if (desktopSupported) {
+      <button type="button" (click)="toggleDesktop()">
+        Avisos do SO: {{ desktopOn() ? 'on' : 'off' }}
+      </button>
+    }
+    <button type="button" (click)="toggleTheme()">
+      Tema: {{ theme() === 'light' ? 'claro' : 'escuro' }}
+    </button>
+  </div>
+</header>
+
+<div class="gov-bar">
+  <!--
+    Criar conversa/grupo, arquivadas e multi-conversa saíram daqui: são
+    casca GENÉRICA de chat e agora vivem na <mos-chat-screen>. O que sobra
+    é o que de fato é da demo.
+  -->
+  <label>
+    <input type="checkbox" [checked]="opsMode()" (change)="opsMode.set(!opsMode())" />
+    tela operacional (chat integrado)
+  </label>
+</div>
+
+@if (opsMode()) {
+  <div class="workspace">
+    <section>
+      <div class="ops">
+        <header class="ops-head">
+          <h2>Operações · Propostas</h2>
+          <p>Tela de outro módulo. O chat entra por dentro, não por uma aba.</p>
+        </header>
+
+        <article class="ops-card">
+          <h3>Proposta #482 — Galpão Cajamar</h3>
+          <p>Aguardando aprovação de desconto · responsável: Beatriz</p>
+          <div class="ops-actions">
+            <button
+              type="button"
+              (click)="
+                openEntityThread({ product: 'kanban', entityId: 'card-482', label: 'Proposta #482' })
+              "
+            >
+              Falar sobre este cartão
+            </button>
+            <button
+              type="button"
+              (click)="notifyTeam('fin-operacoes', 'Proposta #482 travada no desconto — podem olhar?')"
+            >
+              Avisar o Financeiro
+            </button>
+          </div>
+        </article>
+
+        @if (opsFlash(); as aviso) {
+          <p class="ops-flash" role="status">{{ aviso }}</p>
+        }
+
+        @if (drawer(); as conversationId) {
+          <aside class="ops-drawer">
+            <div class="ops-drawer-bar">
+              <strong>Conversa do cartão</strong>
+              <button type="button" (click)="drawer.set(null)">Fechar</button>
+            </div>
+            <!--
+              O painel avulso recebe o DIRETÓRIO: com ele, adicionar
+              participante funciona aqui dentro, sem a gaveta escrever
+              seletor nenhum (0.20.0).
+            -->
+            <mos-chat-conversation-panel
+              [engine]="engine"
+              [conversationId]="conversationId"
+              [listUsers]="listUsersFn"
+              [upload]="uploadFn"
+              [transcribeAudio]="transcribeFn"
+              (typing)="onTyping($event)"
+            />
+          </aside>
+        }
+      </div>
+    </section>
+  </div>
+} @else {
+  <mos-chat-screen
+    class="chat-screen"
+    [engine]="engine"
+    [layout]="layout()"
+    [listUsers]="listUsersFn"
+    [upload]="uploadFn"
+    [search]="searchFn"
+    [summarize]="summarizeFn"
+    [transcribeAudio]="transcribeFn"
+    [exportConversation]="exportFn"
+    [highlight]="highlight()"
+    (layoutChange)="onLayout($event)"
+    (messageSelect)="openFromSearch($event)"
+    (left)="onLeft($event)"
+    (typing)="onTyping($event)"
+  />
+}

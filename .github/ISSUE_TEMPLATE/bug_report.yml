@@ -1,0 +1,79 @@
+name: Bug report
+description: Report incorrect behavior in the library
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not use this form for security
+        vulnerabilities — follow the security policy instead.
+  - type: input
+    id: version
+    attributes:
+      label: Library version
+      description: The version of `@mosaicoo/chat` you are using.
+      placeholder: 0.23.0
+    validations:
+      required: true
+  - type: dropdown
+    id: entrypoint
+    attributes:
+      label: Entry point
+      description: Which entry point is involved?
+      options:
+        - core
+        - ui
+        - adapters
+        - styles
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: angular
+    attributes:
+      label: Angular version
+      placeholder: '22.2.0'
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: Chrome 142 on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: |
+        A minimal reproduction: a code snippet, the commands executed or the
+        conversation and message data involved. Remove personal data.
+      placeholder: |
+        1. Create an engine with ...
+        2. Execute ...
+        3. Open ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include any console errors.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched the existing issues and this is not a duplicate
+          required: true
+        - label: This is not a security vulnerability
+          required: true

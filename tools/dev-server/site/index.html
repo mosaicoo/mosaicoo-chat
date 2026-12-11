@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Imobiliária Exemplo — site de exemplo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --tinta: #1d1b20;
+        --suave: #5f5b66;
+        --linha: #e6e2ec;
+        --marca: #17624a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font: 16px/1.6 Georgia, 'Times New Roman', serif;
+        color: var(--tinta);
+        background: #faf8f5;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 32px;
+        border-bottom: 1px solid var(--linha);
+        background: #fff;
+      }
+      .marca { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--marca); }
+      nav a { margin-left: 22px; color: var(--suave); text-decoration: none; font-size: 15px; }
+      main { max-width: 900px; margin: 0 auto; padding: 56px 32px 120px; }
+      h1 { font-size: 38px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+      .chamada { font-size: 19px; color: var(--suave); margin: 0 0 40px; }
+      .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+      .card { padding: 20px; background: #fff; border: 1px solid var(--linha); border-radius: 12px; }
+      .card h3 { margin: 0 0 6px; font-size: 17px; }
+      .card p { margin: 0; font-size: 14px; color: var(--suave); }
+      .nota {
+        margin-top: 48px;
+        padding: 18px 20px;
+        font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--suave);
+        background: #fff;
+        border: 1px dashed var(--linha);
+        border-radius: 12px;
+      }
+      .nota code { color: var(--marca); }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="marca">Imobiliária Exemplo</span>
+      <nav>
+        <a href="#">Comprar</a>
+        <a href="#">Alugar</a>
+        <a href="#">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Um site que não sabe nada sobre chat</h1>
+      <p class="chamada">
+        Esta página não usa Angular, não conhece o motor de conversas e não guarda
+        estado nenhum. Ela só carrega uma linha de <code>&lt;script&gt;</code> —
+        é assim que um cliente embute o atendimento.
+      </p>
+
+      <div class="grade">
+        <div class="card">
+          <h3>Cobertura · Jardins</h3>
+          <p>3 suítes · 220 m² · R$ 2.400.000</p>
+        </div>
+        <div class="card">
+          <h3>Apartamento · Pinheiros</h3>
+          <p>2 quartos · 78 m² · R$ 890.000</p>
+        </div>
+        <div class="card">
+          <h3>Galpão · Cajamar</h3>
+          <p>1.400 m² · locação sob consulta</p>
+        </div>
+      </div>
+
+      <p class="nota">
+        Integração completa desta página:<br />
+        <code>&lt;script type="module" src="/widget/mosaicoo-chat-widget.js"
+        data-mosaicoo-chat data-name="Visitante do site"&gt;&lt;/script&gt;</code><br /><br />
+        A conversa aberta aqui cai na fila de atendimento do playground
+        (<code>?backend=1</code>) — mesmo servidor, mesmo banco, identidades
+        diferentes.
+      </p>
+    </main>
+
+    <!-- ↓ a única linha que o site precisa ↓ -->
+    <script
+      type="module"
+      src="/widget/mosaicoo-chat-widget.js"
+      data-mosaicoo-chat
+      data-name="Visitante do site"
+      data-subject="Imobiliária Exemplo"
+    ></script>
+  </body>
+</html>

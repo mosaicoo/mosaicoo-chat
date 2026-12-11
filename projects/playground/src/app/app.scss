@@ -1,0 +1,185 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: var(--mch-gap, 12px);
+  box-sizing: border-box;
+}
+
+.shell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mch-gap, 12px);
+  padding-block-end: var(--mch-gap, 12px);
+  border-block-end: 1px solid var(--mch-border, #e3e0ea);
+
+  h1 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: var(--mch-muted, #6f6a7c);
+  }
+}
+
+.shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  button {
+    padding: 6px 14px;
+    border: 1px solid var(--mch-border-strong, #c9c4d4);
+    border-radius: var(--mch-radius, 10px);
+    background: var(--mch-panel-bg, #fff);
+    color: var(--mch-foreground, #241f33);
+    font: inherit;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background var(--mch-dur, 150ms) var(--mch-ease, ease);
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--mch-focus-ring, 0 0 0 3px rgba(94, 53, 177, 0.35));
+    }
+  }
+}
+
+.gov-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: var(--mch-gap, 12px);
+  font-size: 0.82rem;
+
+  button {
+    padding: 4px 10px;
+    border: 1px solid var(--mch-border, #e3e0ea);
+    border-radius: 999px;
+    background: var(--mch-panel-bg, #fff);
+    color: var(--mch-foreground, #241f33);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--mch-muted, #6f6a7c);
+    cursor: pointer;
+  }
+}
+
+/* A tela do produto se vira sozinha por dentro (lista + workspace); aqui
+   só damos o espaço restante da janela. */
+.chat-screen {
+  flex: 1;
+  min-height: 0;
+  margin-block-start: var(--mch-gap, 12px);
+}
+
+/* Casca da TELA OPERACIONAL — outro módulo, sem lista de conversas. */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  margin-block-start: var(--mch-gap, 12px);
+
+  section {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Tela operacional: representa OUTRO módulo do sistema (um card, uma tela
+   de operações). Estilo propositalmente diferente do chat. */
+.ops {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  overflow: auto;
+  background: var(--mch-surface-2, #f6f4f9);
+  border-radius: 12px;
+}
+
+.ops-head h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+
+.ops-head p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mch-text-muted, #6b6676);
+}
+
+.ops-card {
+  padding: 16px;
+  background: var(--mch-surface, #fff);
+  border: 1px solid var(--mch-border, #e3e0ea);
+  border-radius: 10px;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+  }
+
+  p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--mch-text-muted, #6b6676);
+  }
+}
+
+.ops-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ops-flash {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--mch-accent, #6b3fa0);
+  background: var(--mch-surface, #fff);
+  border: 1px dashed var(--mch-accent, #6b3fa0);
+  border-radius: 8px;
+}
+
+.ops-drawer {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  overflow: hidden;
+  background: var(--mch-surface, #fff);
+  border: 1px solid var(--mch-border, #e3e0ea);
+  border-radius: 10px;
+
+  mos-chat-conversation-panel {
+    flex: 1;
+    min-height: 0;
+  }
+}
+
+.ops-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--mch-border, #e3e0ea);
+}

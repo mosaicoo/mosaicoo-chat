@@ -1,0 +1,67 @@
+# Publishes @mosaicoo/chat to npm when a version tag is pushed.
+#
+# Flow: `npx standard-version --release-as X.Y.Z`, push main, then push only
+# the new tag (`git push origin vX.Y.Z`, never --tags or --follow-tags). This
+# workflow builds the library (compiled, source maps stripped, not minified),
+# runs the unit and end-to-end tests and the package health gate, and
+# publishes `dist/chat` through npm Trusted Publishing (OIDC). No npm token is
+# stored in the repository.
+#
+# The workflow runs from the tagged tree: if it needs a fix, the tag must be
+# moved to the commit that contains the fix.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  id-token: write # OIDC for Trusted Publishing and provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      # Trusted Publishing requires npm >= 11.5.1. The major version is pinned
+      # so a release never runs on an untested npm (the `npm pack --json`
+      # output format changed between majors).
+      - name: Install npm 11 (OIDC support)
+        run: npm install -g npm@11
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the library (release build)
+        run: npm run build:release
+
+      - name: Library unit tests
+        run: npm test
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run e2e
+
+      # Validates the real package (contents and runtime) before publishing.
+      - name: Package health gate
+        run: npm run health-gate
+
+      # Provenance requires a public repository. With OIDC, npm adds it
+      # automatically when the repository allows it; set
+      # NPM_CONFIG_PROVENANCE=true once the repository is public.
+      - name: Publish to npm (Trusted Publishing)
+        run: npm publish
+        working-directory: dist/chat

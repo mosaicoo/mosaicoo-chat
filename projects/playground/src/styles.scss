@@ -1,0 +1,16 @@
+@import '../../chat/styles/chat-tokens.css';
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mch-font, system-ui, sans-serif);
+  background: var(--mch-surface, #f6f5f8);
+  color: var(--mch-foreground, #241f33);
+}

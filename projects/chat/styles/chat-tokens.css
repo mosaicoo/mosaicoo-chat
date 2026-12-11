@@ -1,0 +1,124 @@
+/*
+ * @mosaicoo/chat — design tokens (--mch-*)
+ * ----------------------------------------------------------------------------
+ * This file is OPTIONAL. Components work without it, because every internal
+ * use follows a fallback chain (see docs/architecture.md):
+ *
+ *   var(--mch-token, var(--host-token, built-in default))
+ *
+ * - If your application's design system already defines the host tokens,
+ *   the components follow it (light/dark through [data-theme]).
+ * - Otherwise import this file for the default theme, and redefine any
+ *   token below to customize it:
+ *
+ *   @import '@mosaicoo/chat/styles/chat-tokens.css';
+ *
+ * The file includes a dark theme under [data-theme='dark'] on the root
+ * element.
+ */
+
+:root {
+  /* Surfaces and borders */
+  --mch-surface: #f6f5f8;          /* screen background (list + panel) */
+  --mch-panel-bg: #ffffff;         /* conversation panel / cards */
+  --mch-bubble-in-bg: #efedf3;     /* incoming bubble */
+  --mch-bubble-in-fg: #241f33;
+  --mch-bubble-out-bg: #5e35b1;    /* outgoing bubble */
+  --mch-bubble-out-fg: #ffffff;
+  --mch-border: #e3e0ea;
+  --mch-border-strong: #c9c4d4;
+
+  /* Text */
+  --mch-foreground: #241f33;
+  --mch-muted: #6f6a7c;
+
+  /* Brand / accent */
+  --mch-accent: #5e35b1;
+  --mch-accent-contrast: #ffffff;
+
+  /* States */
+  --mch-danger: #b3261e;
+  --mch-warning: #9a6b00;
+  --mch-success: #1b6e3c;
+  --mch-presence-online: #1b6e3c;
+  --mch-presence-away: #9a6b00;
+  --mch-unread-bg: var(--mch-accent);
+  --mch-unread-fg: var(--mch-accent-contrast);
+
+  /* Action bar: tonal accent and segmented track */
+  --mch-track: #f1f2f5;            /* segmented control track */
+  --mch-accent-container: #ede7f6; /* tonal: soft brand background */
+  --mch-on-accent-container: #2a1258;
+  --mch-elevation-1: 0 1px 3px rgba(20, 22, 30, 0.1);
+
+  /* Shape and typography */
+  --mch-radius: 10px;
+  --mch-radius-sm: 6px;
+  --mch-radius-bubble: 14px;       /* message bubble radius */
+  --mch-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /*
+   * Type scale. Titles stay at weight 500; the values here are defaults that
+   * a host design system's --type-* tokens override.
+   */
+  --mch-title-size: 16px;          /* conversation title */
+  --mch-title-weight: 500;
+  --mch-title-lh: 1.25;
+
+  --mch-label-size: 13px;          /* strong label: list item */
+  --mch-label-weight: 500;
+  --mch-label-lh: 1.25;
+
+  --mch-body-size: 12px;           /* supporting text: preview, subtitle */
+  --mch-body-weight: 400;
+  --mch-body-lh: 1.45;
+
+  --mch-caption-size: 10.5px;      /* time, counters */
+  --mch-caption-weight: 400;
+  --mch-overline-size: 11px;       /* pane bar in the workspace */
+  --mch-overline-weight: 500;
+  --mch-overline-track: 0.2px;
+
+  /* Density and spacing */
+  --mch-gap: 12px;                 /* base gap between layout blocks */
+  --mch-message-gap: 6px;          /* between messages */
+  --mch-group-gap: 14px;           /* between message groups (authors) */
+  --mch-bubble-padding: 8px 12px;  /* bubble padding */
+  --mch-bubble-max-width: 72%;     /* maximum bubble width in the panel */
+
+  /* Motion */
+  --mch-dur: 150ms;
+  --mch-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Focus ring (accessibility) */
+  --mch-focus-ring: 0 0 0 3px color-mix(in srgb, var(--mch-accent) 35%, transparent);
+}
+
+/* Dark theme: a single root selector ([data-theme] on the document root).
+ * The outgoing bubble keeps the accent with AA contrast. */
+[data-theme='dark'] {
+  --mch-surface: #17141f;
+  --mch-panel-bg: #201c2b;
+  --mch-bubble-in-bg: #2a2536;
+  --mch-bubble-in-fg: #eae7f2;
+  --mch-bubble-out-bg: #4527a0;
+  --mch-bubble-out-fg: #ffffff;
+  --mch-border: #363046;
+  --mch-border-strong: #4a4361;
+
+  --mch-foreground: #eae7f2;
+  --mch-muted: #a09aae;
+
+  --mch-accent: #9575cd;
+  --mch-accent-contrast: #17141f;
+  --mch-track: #262034;
+  --mch-accent-container: #4b3b80;
+  --mch-on-accent-container: #e7ddfa;
+  --mch-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  --mch-danger: #f2b8b5;
+  --mch-warning: #e0c36c;
+  --mch-success: #7ed49f;
+  --mch-presence-online: #7ed49f;
+  --mch-presence-away: #e0c36c;
+}

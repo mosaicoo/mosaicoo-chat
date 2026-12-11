@@ -1,0 +1,44 @@
+{
+  "name": "@mosaicoo/chat",
+  "version": "0.23.0",
+  "description": "Conversation engine and Angular UI for team messaging — DMs, channels, support, AI and entity-anchored threads, with a headless zero-dependency core and pluggable transports.",
+  "license": "MIT",
+  "homepage": "https://github.com/mosaicoo/mosaicoo-chat#readme",
+  "bugs": {
+    "url": "https://github.com/mosaicoo/mosaicoo-chat/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosaicoo/mosaicoo-chat.git"
+  },
+  "keywords": [
+    "chat",
+    "messaging",
+    "conversation",
+    "realtime",
+    "angular",
+    "headless",
+    "mosaicoo"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./styles/*.css": "./styles/*.css"
+  },
+  "peerDependencies": {
+    "@angular/cdk": ">=22.0.0 <23.0.0",
+    "@angular/common": ">=22.0.0 <23.0.0",
+    "@angular/core": ">=22.0.0 <23.0.0",
+    "@angular/forms": ">=22.0.0 <23.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/forms": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

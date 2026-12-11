@@ -1,0 +1,23 @@
+# Line endings: the repository stores LF; Windows checkouts may use CRLF.
+* text=auto eol=lf
+
+# Binary files: never converted or normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+
+# Shell scripts need LF even on Windows checkouts.
+*.sh text eol=lf
+
+# Excluded from `git archive` (the release "Source code" download): repository
+# automation and editor settings. Documentation and tests stay in the archive.
+/.github export-ignore
+/.vscode export-ignore
+.gitattributes export-ignore
+.gitignore export-ignore
